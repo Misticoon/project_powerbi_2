@@ -100,12 +100,12 @@ SELECT * FROM employee WHERE Dno IN (3,6,9);
 --
 
 SELECT Bdate, Address
-FROM EMPLOYEE
-WHERE Fname = ‘John’ AND Minit = ‘B’ AND Lname = ‘Smith’;
+FROM employee
+WHERE Fname = 'John' AND Minit = 'B' AND Lname = 'Smith';
 
 SELECT Fname, Lname, Address
-FROM EMPLOYEE, DEPARTMENT
-WHERE Dname = ‘Research’ AND Dnumber = Dno;
+FROM employee, departament
+WHERE Dname = 'Research' AND Dnumber = Dno;
 
 --
 --
@@ -113,12 +113,12 @@ WHERE Dname = ‘Research’ AND Dnumber = Dno;
 --
 --
 
--- recolhendo o valor do INSS-*
+-- recolhendo o valor do INSS
 select Fname, Lname, Salary, Salary*0.011 from employee;
 select Fname, Lname, Salary, Salary*0.011 as INSS from employee;
 select Fname, Lname, Salary, round(Salary*0.011,2) as INSS from employee;
 
--- definir um aumento de salário para os gerentes que trabalham no projeto associado ao ProdutoX
+-- definir um aumento de salário para os gerentes que trabalham no projeto associado ao ProductX
 select e.Fname, e.Lname, 1.1*e.Salary as increased_sal from employee as e,
 works_on as w, project as p where e.Ssn = w.Essn and w.Pno = p.Pnumber and p.Pname='ProductX';
 
